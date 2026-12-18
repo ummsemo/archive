@@ -400,3 +400,84 @@ frontSection.addEventListener("scroll", () => {
 
     bookDescription.style.transform = `translateX(-${distance * 0.4}px)`;
 });
+
+
+/* =================================
+   모바일 전용 손가락 스크롤
+================================= */
+
+const mobileTouch = window.matchMedia("(max-width: 704px)");
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+bookView.addEventListener("touchstart", (e) => {
+    if (!mobileTouch.matches) return;
+
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+
+}, { passive: true });
+
+
+bookView.addEventListener("touchend", (e) => {
+    if (!mobileTouch.matches) return;
+
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+
+    // 짧은 터치는 무시
+    if (Math.abs(diffX) < 45 && Math.abs(diffY) < 45) return;
+
+    // 가로 스와이프는 기존 가로 스크롤에 맡김
+    if (Math.abs(diffX) > Math.abs(diffY)) return;
+
+
+    // 위로 밀기
+    if (diffY < -45) {
+
+        // 앞부분 마지막 페이지 → 중간 세로 페이지
+        if (currentSection === frontSection) {
+
+            const maxScroll =
+                frontSection.scrollWidth - frontSection.clientWidth;
+
+            if (frontSection.scrollLeft >= maxScroll - 30) {
+                moveToSection(middleSection);
+            }
+        }
+
+        // 중간 세로 페이지 → 뒷부분
+        else if (currentSection === middleSection) {
+
+            moveToSection(backSection);
+
+            requestAnimationFrame(() => {
+                setBackStart();
+            });
+        }
+    }
+
+
+    // 아래로 밀기
+    if (diffY > 45) {
+
+        // 중간 세로 페이지 → 앞부분
+        if (currentSection === middleSection) {
+            moveToSection(frontSection);
+        }
+
+        // 뒷부분 → 중간 세로 페이지
+        else if (currentSection === backSection) {
+            moveToSection(middleSection);
+        }
+    }
+
+}, { passive: true });
+
+
+
+

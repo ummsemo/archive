@@ -1,20 +1,22 @@
-		*{
- margin : 0;
- padding: 0;
- box-sizing: border-box;
- font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-/*메인메뉴*/
-.mainmenu {
-	display: flex;
-	justify-content: space-between;
-	width: 98%;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.mainmenu a{
-	font-size: 16px;
-	color: black;
-	text-decoration: none;
+/* 메인 메뉴 */
+.mainmenu {
+    display: flex;
+    justify-content: space-between;
+    width: 98%;
+}
+
+.mainmenu a {
+    font-size: 16px;
+    color: black;
+    text-decoration: none;
     margin-top: 15px;
     margin-left: 20px;
     margin-right: 20px;
@@ -36,7 +38,7 @@
     left: 0;
     z-index: 0;
     margin-left: 98px;
-    margin-top: 0px;
+    margin-top: 0;
 }
 
 .background img {
@@ -56,7 +58,7 @@
     color: black;
 }
 
-/* 문 이미지 크기 */
+/* 문 이미지 */
 .door img {
     width: 100px;
     height: auto;
@@ -68,7 +70,7 @@
     font-size: 12px;
 }
 
-/* 문 개별 위치 랜덤*/ 
+/* 문 개별 위치 */
 .door-painting {
     top: 160px;
     left: 280px;
@@ -90,96 +92,58 @@
 }
 
 
-/*문 위치 정렬*/
-/*.door-painting {
-    top: 160px;
-    left: 250px;
-}
-
-.door-drawing {
-    top: 160px;
-    left: 450px;
-}
-
-.door-book {
-    top: 450px;
-    left: 250px;
-}
-
-.door-dummy {
-    top: 450px;
-    left: 450px;
-}*/
-
-
-
-/* 배경 이미지 여기서 중요한 건 z-index야.
-- 숫자가 작으면 뒤로 감.
-- 숫자가 크면 앞으로 나옴.*/
-/*.background {
-    position: absolute;
-    width: 600px;
-    height: auto;
-    z-index: 0;
-    margin-left: 50px;
-    margin-top: 100px;
-}
-.background img {
-    width: 600px;
-}
-
-.artworks {
-    position: relative;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    width: 600px;
-}*/
-/* 아이콘과 텍스트 position: relative;	아이콘의 위치를 상대적으로 조절할 수 있음
-z-index: 1;	배경보다 앞에 표시
-display: flex;	이미지와 텍스트를 유연하게 배치
-flex-direction: column;	이미지 위, 텍스트 아래로 세로 정렬
-align-items: center;	이미지와 텍스트를 가운데 정렬*/
-/*.artworks a:not(.background) {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: black;
-    top:150px;
-    left: 450px;
-}
-
-
-.door img {
-    width: 100px;
-    height: auto;
-}
-
-
-.artworks a p {
-    margin-top: -10px;
-    font-size: 12px;
-}*/
-
-/*.dummy {
-    position: absolute;
-    top: 700px;
-    left: 1000px;
-    text-decoration: none;
-    color: black;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.dummy img {width: 100px;
-	}
-.dummy p {
-    margin-top: -10px;
-    font-size: 12px;
-    }*/
-
+/* 모바일 */
 @media screen and (max-width: 704px) {
+
+    /* 전체 배경과 문 영역 */
+    .artworks {
+        width: 100vw;
+        height: 100vw;
+        margin: 40px auto 0;
+    }
+
+    /* 배경 */
+    .background {
+        left: 16.333%;
+        top: 0;
+        margin: 0;
+    }
+
+    .background img {
+        width: 83.333vw;
+        height: auto;
+    }
+
+    /* 문 이미지 */
+    .door img {
+        width: 16.667vw;
+        height: auto;
+    }
+
+    /* 문 이름 */
+    .door p {
+        margin-top: -2.2vw;
+        font-size: clamp(10px, 2.5vw, 12px);
+    }
+
+    /* 문 위치 - 기존 600px 기준 비율 */
+    .door-painting {
+        top: 26.667%;
+        left: 46.667%;
+    }
+
+    .door-drawing {
+        top: 46.667%;
+        left: 75%;
+    }
+
+    .door-book {
+        top: 75%;
+        left: 36.667%;
+    }
+
+    .door-dummy {
+        top: 83.333%;
+        left: 80%;
+    }
 }

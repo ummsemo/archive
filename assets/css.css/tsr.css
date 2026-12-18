@@ -395,3 +395,19 @@ html, body {
         visibility: visible;
     }
 }
+
+
+/* 모바일에서는 모든 화살표 숨기기 */
+@media screen and (max-width: 704px) {
+
+    .book-arrow {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .book-arrow.visible {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+}
