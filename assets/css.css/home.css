@@ -1,0 +1,184 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+/*메인메뉴*/
+.mainmenu {
+	display: flex;
+	justify-content: space-between;
+	width: 98%;
+}
+
+.mainmenu a{
+	font-size: 16px;
+	color: black;
+	text-decoration: none;
+    margin-top: 15px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+/* 전체 영역 */
+.artworks {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    margin-left: -20px;
+    margin-top: -20px;
+}
+
+/* 배경 이미지 */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    margin-left: 98px;
+    margin-top: 0px;
+}
+
+.background img {
+    width: 500px;
+    height: auto;
+    display: block;
+}
+
+/* 문 공통 설정 */
+.door {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: black;
+}
+
+/* 문 이미지 크기 */
+.door img {
+    width: 100px;
+    height: auto;
+}
+
+/* 문 이름 */
+.door p {
+    margin-top: -13px;
+    font-size: 12px;
+}
+
+/* 문 개별 위치 랜덤*/ 
+.door-painting {
+    top: 160px;
+    left: 280px;
+}
+
+.door-drawing {
+    top: 280px;
+    left: 450px;
+}
+
+.door-book {
+    top: 450px;
+    left: 220px;
+}
+
+.door-dummy {
+    top: 500px;
+    left: 480px;
+}
+
+
+/*문 위치 정렬*/
+/*.door-painting {
+    top: 160px;
+    left: 250px;
+}
+
+.door-drawing {
+    top: 160px;
+    left: 450px;
+}
+
+.door-book {
+    top: 450px;
+    left: 250px;
+}
+
+.door-dummy {
+    top: 450px;
+    left: 450px;
+}*/
+
+
+
+/* 배경 이미지 여기서 중요한 건 z-index야.
+- 숫자가 작으면 뒤로 감.
+- 숫자가 크면 앞으로 나옴.*/
+/*.background {
+    position: absolute;
+    width: 600px;
+    height: auto;
+    z-index: 0;
+    margin-left: 50px;
+    margin-top: 100px;
+}
+.background img {
+    width: 600px;
+}
+
+.artworks {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 600px;
+}*/
+/* 아이콘과 텍스트 position: relative;	아이콘의 위치를 상대적으로 조절할 수 있음
+z-index: 1;	배경보다 앞에 표시
+display: flex;	이미지와 텍스트를 유연하게 배치
+flex-direction: column;	이미지 위, 텍스트 아래로 세로 정렬
+align-items: center;	이미지와 텍스트를 가운데 정렬*/
+/*.artworks a:not(.background) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: black;
+    top:150px;
+    left: 450px;
+}
+
+
+.door img {
+    width: 100px;
+    height: auto;
+}
+
+
+.artworks a p {
+    margin-top: -10px;
+    font-size: 12px;
+}*/
+
+/*.dummy {
+    position: absolute;
+    top: 700px;
+    left: 1000px;
+    text-decoration: none;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.dummy img {width: 100px;
+	}
+.dummy p {
+    margin-top: -10px;
+    font-size: 12px;
+    }*/
+
+@media screen and (max-width: 704px) {
+}

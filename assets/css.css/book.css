@@ -1,0 +1,143 @@
+      *{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+/*메인메뉴*/
+.mainmenu {
+    display: flex;
+    justify-content: space-between;
+    width: 98%;
+}
+
+.mainmenu a{
+    font-size: 16px;
+    color: black;
+    text-decoration: none;
+    margin-top: 15px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+body {
+    margin: 0;
+}
+
+
+/*카테고리*/
+.page-layout {
+    display: flex;
+    flex-direction: column; /* 추가 */
+    align-items: stretch;
+    gap: 0px;
+    padding: 30px 10px;
+    width: 100%;
+    margin-top: -16px;
+
+}
+
+.artworks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0px;
+    margin-left: 0px;
+}
+.category-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: -10px;
+    width: max-content;
+}
+
+.category-row > div {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 80px;
+    gap: -10px;
+    margin-bottom: 14px;
+}
+/* 아이콘 링크 중앙 정렬 */
+.category-row > div a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+}
+
+/*카테고리 문 아이콘*/
+.category-icon {
+    width: 37px;
+    height: auto;
+    display: block;
+    margin: 0 auto 5px;
+
+}
+
+
+
+.artworks a{
+    font-size: 15px;
+    color: black;
+    text-decoration: none;   
+}
+
+.book p {
+    text-decoration: underline;
+}
+
+.book-gallery {
+    column-count: 2;
+    column-gap: 50px;
+    margin-top: 50px;
+    margin-left: 20px;
+
+    flex: 1;
+    min-width: 0;
+    padding-right: 50px;
+}
+
+.book-item {
+    break-inside: avoid;
+    margin-bottom: 50px;
+}
+
+.book-item img {
+    width: 200px;
+    height: auto;
+    display: block;
+    box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.title {
+    font-size: 12px;
+    margin-top: 20px;
+    margin-left: 5px;
+    color: black;
+    text-align: left;
+}
+.book-item a {
+    text-decoration: none;
+    color: black;
+}
+
+@media screen and (max-width: 704px) {.book-gallery {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .book-item:nth-child(n) {
+        grid-column: span 1;
+        aspect-ratio: 3 / 4;
+    }
+
+    .painting-menu {
+        padding: 25px 4%;
+    }
+}
