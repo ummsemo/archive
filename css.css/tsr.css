@@ -397,17 +397,20 @@ html, body {
 }
 
 
-/* 모바일에서는 모든 화살표 숨기기 */
+/
 @media screen and (max-width: 704px) {
 
+    /* 모바일 화살표 전부 제거 */
     .book-arrow {
         display: none !important;
         visibility: hidden !important;
     }
 
-    .book-arrow.visible {
-        display: none !important;
-        visibility: hidden !important;
+    /* 가로 스크롤 유지 */
+    .book-section.horizontal {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
     }
 
 }
