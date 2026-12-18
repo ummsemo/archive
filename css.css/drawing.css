@@ -1,0 +1,250 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+/*메인메뉴*/
+.mainmenu {
+	display: flex;
+	justify-content: space-between;
+	width: 98%;
+}
+
+.mainmenu a{
+	font-size: 16px;
+	color: black;
+	text-decoration: none;
+    margin-top: 15px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+body {
+    margin: 0;
+}
+
+/*카테고리*/
+.page-layout {
+    display: flex;
+    flex-direction: column; /* 추가 */
+    align-items: stretch;
+    gap: 0px;
+    padding: 30px 10px;
+    width: 100%;
+    margin-top: -16px;
+
+}
+
+.artworks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0px;
+    margin-left: 0px;
+}
+.category-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: -10px;
+    width: max-content;
+}
+
+.category-row > div {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 80px;
+    gap: -10px;
+    margin-bottom: 14px;
+}
+/* 아이콘 링크 중앙 정렬 */
+.category-row > div a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+
+}
+
+/*카테고리 문 아이콘*/
+.category-icon {
+    width: 37px;
+    height: auto;
+    display: block;
+    margin: 0 auto 5px;
+
+}
+
+
+
+.artworks a{
+	font-size: 15px;
+	color: black;
+	text-decoration: none;   
+}
+
+.drawing p {
+        text-decoration: underline;
+    }
+
+
+
+
+.years {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-left: 112px;
+}
+
+.years a.active {
+    color: lightblue;
+    
+}
+
+.date p {font-size: 15px;
+margin-top: 40px;
+margin-bottom: 40px;
+margin-left: 300px;
+color: lightblue;
+}
+
+
+
+
+#arena-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 8px;
+    gap: 15px;
+    align-items: start;
+}
+
+.arena-item {
+    min-width: 0;
+}
+
+.arena-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+
+}
+
+
+
+
+
+
+
+/* 이미지 클릭 */
+.arena-item img {
+    cursor: pointer;
+}
+
+/* 확대 화면 */
+#lightbox {
+    display: none;
+
+    position: fixed;
+    z-index: 9999;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+/*max-width: 확대 이미지의 최대 가로 크기
+max-height: 확대 이미지의 최대 세로 크기
+vw: 화면 가로 크기 기준
+vh: 화면 세로 크기 기준*/
+/* 확대 이미지 */
+#lightbox-img {
+    max-width: 60vw;
+    max-height: 70vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+/* 좌우 버튼 */
+#prev-btn,
+#next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: none;
+    border: none;
+    color: #777; /* 쥐색 */
+    font-size: 20px;
+     font-family: "Helvetica Neue", sans-serif;
+    padding: 15px;
+}
+
+#prev-btn {
+    left: 10px;
+}
+
+#next-btn {
+    right: 10px;
+}
+
+/* 닫기 버튼 */
+#close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+
+    background: none;
+    border: none;
+    color: #777; /* 쥐색 */
+    font-size: 25px;
+    font-weight: 100;
+     font-family: "Helvetica Neue", sans-serif;
+    cursor: pointer;
+}
+
+/* 마우스 오버 */
+#prev-btn:hover,
+#next-btn:hover,
+#close-btn:hover {
+    opacity: 0.4;
+}
+
+/* 기본 PC */
+#arena-images {
+    width: 50%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+/* 작은 브라우저 창 */
+@media screen and (max-width: 1000px) {
+    #arena-images {
+        width: 90%;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}
+
+/* 모바일 */
+@media screen and (max-width: 704px) {
+    #arena-images {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+}
