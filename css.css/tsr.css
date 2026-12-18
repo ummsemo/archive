@@ -3,6 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* 메인 메뉴 */
@@ -393,4 +394,20 @@ html, body {
     .last-page-wrap .down-arrow.visible {
         visibility: visible;
     }
+}
+
+
+/* 모바일에서는 모든 화살표 숨기기 */
+@media screen and (max-width: 704px) {
+
+    .book-arrow {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .book-arrow.visible {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
 }
