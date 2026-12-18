@@ -3,6 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* 메인 메뉴 */
@@ -371,5 +372,26 @@ html, body {
 
     #middle-pages img {
         width: min(60vw, 420px);
+    }
+}
+/* 모바일 아래 화살표 */
+@media (max-width: 704px) {
+    .last-page-wrap .down-arrow {
+        position: absolute;
+        display: block;
+        visibility: hidden;
+        left: 50%;
+        bottom: 8%;
+        transform: translateX(-50%);
+        z-index: 10000;
+
+        font-size: 16px;
+        padding: 15px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .last-page-wrap .down-arrow.visible {
+        visibility: visible;
     }
 }

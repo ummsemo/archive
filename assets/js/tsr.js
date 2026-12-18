@@ -136,21 +136,21 @@ function hideAllArrows() {
 
 // 마지막 페이지 화살표 표시
 function updateDownArrow() {
-    const pageRect = lastPage.getBoundingClientRect();
+    const pageRect = lastPageWrap.getBoundingClientRect();
     const sectionRect = frontSection.getBoundingClientRect();
 
     const visible =
         pageRect.left < sectionRect.right &&
-        pageRect.right > sectionRect.left &&
-        pageRect.top < sectionRect.bottom &&
-        pageRect.bottom > sectionRect.top;
+        pageRect.right > sectionRect.left;
+
+    const isActive = currentSection === frontSection;
 
     downArrow.classList.toggle(
         "visible",
-        currentSection === frontSection && visible
+        isActive && visible
     );
 
-    if (currentSection === frontSection && visible) {
+    if (isActive && visible) {
         saveDownArrowPosition();
     }
 }
