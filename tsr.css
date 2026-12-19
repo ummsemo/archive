@@ -377,7 +377,7 @@ html, body {
     visibility: hidden;
     left: 50%;
     top: auto;
-    bottom: 2%;
+    bottom: auto;
     transform: translateX(-50%);
     z-index: 10000;
     font-size: 16px;
@@ -386,10 +386,9 @@ html, body {
     -webkit-tap-highlight-color: transparent;
 }
 
-    .last-page-wrap .down-arrow.visible {
-        visibility: visible;
-    }
-
+.last-page-wrap .down-arrow.visible {
+    visibility: visible;
+}
     /* 마지막 엔딩 버튼 */
     .ending-wrap .ending-dot {
         left: 50%;

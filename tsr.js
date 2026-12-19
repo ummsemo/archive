@@ -89,7 +89,30 @@ frontSection.classList.add("active");
 // 첫 구간 화살표 위치 저장
 let savedArrowX = null;
 
+// 52번 그림 바로 아래에 버튼 배치
+function positionDownArrow() {
+    const imageRect = lastPage.getBoundingClientRect();
+    const wrapRect = lastPageWrap.getBoundingClientRect();
+
+    if (
+        imageRect.width === 0 ||
+        imageRect.height === 0
+    ) return;
+
+    const gap = 8;
+
+    downArrow.style.left = "50%";
+    downArrow.style.top =
+        `${imageRect.bottom - wrapRect.top + gap}px`;
+
+    downArrow.style.bottom = "auto";
+    downArrow.style.transform = "translateX(-50%)";
+}
+
+// 첫 구간 화살표 위치 저장
 function saveDownArrowPosition() {
+    positionDownArrow();
+
     const arrowRect = downArrow.getBoundingClientRect();
     const viewRect = bookView.getBoundingClientRect();
 
@@ -160,14 +183,15 @@ function updateDownArrow() {
 
     const isActive = currentSection === frontSection;
 
+    if (isActive && visible) {
+        positionDownArrow();
+        saveDownArrowPosition();
+    }
+
     downArrow.classList.toggle(
         "visible",
         isActive && visible
     );
-
-    if (isActive && visible) {
-        saveDownArrowPosition();
-    }
 }
 
 // 엔딩 화살표 표시
@@ -248,6 +272,15 @@ function setBackStart() {
     backSection.scrollLeft =
         backSection.scrollWidth - backSection.clientWidth;
 }
+
+// 52번 이미지 로딩 후 버튼 위치 계산
+lastPage.addEventListener("load", () => {
+    positionDownArrow();
+
+    if (currentSection === frontSection) {
+        updateDownArrow();
+    }
+});
 
 // 로딩
 window.addEventListener("load", () => {
