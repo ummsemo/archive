@@ -9,11 +9,11 @@
 .mainmenu {
     display: flex;
     justify-content: space-between;
-    width: 98%;
+    width: 100%;
 }
 
 .mainmenu a{
-    font-size: 16px;
+    font-size: 14px;
     color: black;
     text-decoration: none;
     margin-top: 15px;
@@ -313,17 +313,5 @@ body {
 @media screen and (max-width: 704px) {
     .painting-gallery {
         width: 100%;
-    }
-
-    .category-row {
-        gap: 0px;
-    }
-
-    .category-row > div {
-        width: 80px;
-    }
-
-    .category-icon {
-        width: 37px;
     }
 }

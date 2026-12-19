@@ -9,11 +9,11 @@
 .mainmenu {
 	display: flex;
 	justify-content: space-between;
-	width: 98%;
+	width: 100%;
 }
 
 .mainmenu a{
-	font-size: 16px;
+	font-size: 14px;
 	color: black;
 	text-decoration: none;
     margin-top: 15px;

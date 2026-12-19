@@ -402,55 +402,61 @@ frontSection.addEventListener("scroll", () => {
 });
 
 
-/* =================================
-   모바일 전용 손가락 스크롤
-================================= */
 
-const mobileTouch = window.matchMedia("(max-width: 704px)");
+/* =====================================
+   모바일 전용 터치 스크롤
+   PC 기능에는 영향 없음
+===================================== */
 
-let touchStartX = 0;
-let touchStartY = 0;
+const mobileTouchQuery = window.matchMedia("(max-width: 704px)");
 
-bookView.addEventListener("touchstart", (e) => {
-    if (!mobileTouch.matches) return;
+let swipeStartX = 0;
+let swipeStartY = 0;
 
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
+bookView.addEventListener("touchstart", function(e) {
+    if (!mobileTouchQuery.matches) return;
 
-}, { passive: true });
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
 
-
-bookView.addEventListener("touchend", (e) => {
-    if (!mobileTouch.matches) return;
-
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchEndY = e.changedTouches[0].clientY;
-
-    const diffX = touchEndX - touchStartX;
-    const diffY = touchEndY - touchStartY;
-
-    // 짧은 터치는 무시
-    if (Math.abs(diffX) < 45 && Math.abs(diffY) < 45) return;
-
-    // 가로 스와이프는 기존 가로 스크롤에 맡김
-    if (Math.abs(diffX) > Math.abs(diffY)) return;
+}, { passive: true, capture: true });
 
 
-    // 위로 밀기
-    if (diffY < -45) {
+bookView.addEventListener("touchend", function(e) {
+    if (!mobileTouchQuery.matches) return;
+    if (!e.changedTouches.length) return;
 
-        // 앞부분 마지막 페이지 → 중간 세로 페이지
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const moveX = endX - swipeStartX;
+    const moveY = endY - swipeStartY;
+
+    // 충분히 움직이지 않았다면 무시
+    if (Math.abs(moveY) < 50) return;
+
+    // 가로 스와이프는 기존 가로 스크롤 사용
+    if (Math.abs(moveX) > Math.abs(moveY)) return;
+
+
+    // 위로 스와이프
+    if (moveY < 0) {
+
+        // 앞부분 → 중간 페이지
         if (currentSection === frontSection) {
 
             const maxScroll =
                 frontSection.scrollWidth - frontSection.clientWidth;
 
-            if (frontSection.scrollLeft >= maxScroll - 30) {
+            const isLast =
+                frontSection.scrollLeft >= maxScroll - 80;
+
+            if (isLast) {
                 moveToSection(middleSection);
             }
         }
 
-        // 중간 세로 페이지 → 뒷부분
+        // 중간 페이지 → 뒷부분
         else if (currentSection === middleSection) {
 
             moveToSection(backSection);
@@ -462,22 +468,18 @@ bookView.addEventListener("touchend", (e) => {
     }
 
 
-    // 아래로 밀기
-    if (diffY > 45) {
+    // 아래로 스와이프
+    else if (moveY > 0) {
 
-        // 중간 세로 페이지 → 앞부분
+        // 중간 페이지 → 앞부분
         if (currentSection === middleSection) {
             moveToSection(frontSection);
         }
 
-        // 뒷부분 → 중간 세로 페이지
+        // 뒷부분 → 중간 페이지
         else if (currentSection === backSection) {
             moveToSection(middleSection);
         }
     }
 
-}, { passive: true });
-
-
-
-
+}, { passive: true, capture: true });
