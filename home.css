@@ -117,13 +117,13 @@
 
     /* 문 이미지 */
     .door img {
-        width: 13vw;
+        width: 12vw;
         height: auto;
     }
 
     /* 문 이름 */
     .door p {
-        margin-top: 1vw;
+        margin-top: 1.4vw;
         font-size: clamp(10px, 2.5vw, 12px);
     }
 
