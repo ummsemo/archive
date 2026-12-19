@@ -143,7 +143,7 @@ html, body {
     align-items: center;
     width: max-content;
     height: 100%;
-    gap: 0px;
+    gap: 0;
 }
 
 /* 가로 페이지 이미지 */
@@ -370,46 +370,34 @@ html, body {
         width: min(60vw, 420px);
     }
 
-    /* 첫 번째 구간 마지막 페이지 위쪽 화살표 */
+    /* 첫 번째 구간 마지막 페이지 버튼 */
     .last-page-wrap .down-arrow {
-        position: absolute;
-        display: block;
-        visibility: hidden;
-        left: 50%;
-        top: 2%;
-        bottom: auto;
-        transform: translateX(-50%);
-        z-index: 10000;
-        font-size: 16px;
-        padding: 10px;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    .last-page-wrap .down-arrow.visible {
-        visibility: visible;
-    }
-
-    /* 기존 좌우 화살표 숨김 */
-    /* 모바일에서 기존 좌우 이동 화살표만 숨김 */
-.right-arrow,
-.front-left-arrow,
-.start-arrow,
-.end-arrow,
-.back-start-arrow,
-.left-arrow,
-.back-right-arrow {
-    display: none !important;
-    visibility: hidden !important;
+    position: absolute;
+    display: block;
+    visibility: hidden;
+    left: 50%;
+    top: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    z-index: 10000;
+    font-size: 16px;
+    padding: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-    /* 마지막 엔딩 화살표 중앙 정렬 */
+.last-page-wrap .down-arrow.visible {
+    visibility: visible;
+}
+    /* 마지막 엔딩 버튼 */
     .ending-wrap .ending-dot {
-        left: 50% !important;
-        right: auto !important;
-        bottom: 12% !important;
-        top: auto !important;
-        transform: translateX(-50%) !important;
+        left: 50%;
+        right: auto;
+        bottom: 12%;
+        top: auto;
+        transform: translateX(-50%);
         margin: 0;
     }
 }
+
+
