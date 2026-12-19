@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -10,11 +9,11 @@
 .mainmenu {
     display: flex;
     justify-content: space-between;
-    width: 98%;
+    width: 100%;
 }
 
 .mainmenu a {
-    font-size: 16px;
+    font-size: 14px;
     color: black;
     text-decoration: none;
     margin-top: 15px;
@@ -60,20 +59,22 @@
 
 /* 문 이미지 */
 .door img {
-    width: 100px;
+    width: 60px;
     height: auto;
+    display: block;
+    object-fit: contain;
 }
 
 /* 문 이름 */
 .door p {
-    margin-top: -13px;
+    margin-top: 0;
     font-size: 12px;
 }
 
-/* 문 개별 위치 */
+/* PC 문 위치 */
 .door-painting {
     top: 160px;
-    left: 280px;
+    left: 260px;
 }
 
 .door-drawing {
@@ -91,12 +92,11 @@
     left: 480px;
 }
 
-
 /* 모바일 */
 @media screen and (max-width: 704px) {
 
-    /* 전체 배경과 문 영역 */
     .artworks {
+        position: relative;
         width: 100vw;
         height: 100vw;
         margin: 40px auto 0;
@@ -104,6 +104,7 @@
 
     /* 배경 */
     .background {
+        position: absolute;
         left: 16.333%;
         top: 0;
         margin: 0;
@@ -114,19 +115,19 @@
         height: auto;
     }
 
-    /* 문 이미지 */
+    /* 문 공통 크기 */
     .door img {
-        width: 16.667vw;
+        width: 12vw;
         height: auto;
     }
 
     /* 문 이름 */
     .door p {
-        margin-top: -2.2vw;
+        margin-top: 1.4vw;
         font-size: clamp(10px, 2.5vw, 12px);
     }
 
-    /* 문 위치 - 기존 600px 기준 비율 */
+    /* 문 위치 */
     .door-painting {
         top: 26.667%;
         left: 46.667%;
@@ -147,3 +148,4 @@
         left: 80%;
     }
 }
+
