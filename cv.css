@@ -1,0 +1,131 @@
+		
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+ font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+/*메인메뉴*/
+.mainmenu {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.mainmenu a{
+	font-size: 14px;
+	color: black;
+	text-decoration: none;
+	margin-top: 15px;
+	margin-left: 20px;
+    margin-right: 20px;
+}
+
+/*.cvtopainting {position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+
+}
+
+.cvtopainting img {width: 60px;
+    height: auto;}
+.cvtopainting span {position: absolute;
+					font-size: 15px;
+					color: black;}*/
+
+.cvtopainting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -20px;
+}
+
+.cvtopainting img {
+    width: 60px;
+    height: auto;
+    margin-top: -10px;
+    transition: filter 0.2s ease;
+}
+
+.cvtopainting span {
+    font-size: 13px;
+    color: black;
+    margin-top: -10px;
+}
+
+/* 마우스 오버 */
+.cvtopainting:hover img {
+    filter: drop-shadow(3px 4px 4px rgba(0, 0, 0, 0.2));
+}
+
+.jiwooum {text-decoration: underline;}
+
+
+.cv-layout {
+	display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    margin-top: 200px;
+    margin-left: 40px;
+    margin-right: 40px;
+}
+.cv-text {width: 500px;
+color: grey;}
+		h4 {
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+.cv-image img {width: 400px;
+			height: auto;
+			margin-top: 150px;
+		}
+
+
+.cv {margin-bottom: 30px;}
+	
+.education {margin-bottom: 30px;}
+	
+.contact {margin-bottom: 80px;}
+	
+.statement {margin-bottom: 300px;}
+		p {line-height: 1.9;}
+
+
+@media screen and (max-width: 704px) {
+
+    /* CV 전체 영역 */
+    .cv-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        width: auto;
+        margin: 100px 20px 0;
+    }
+
+    /* CV 텍스트 */
+    .cv-text {
+        width: 100%;
+        color: grey;
+        font-size: 14px;
+    }
+
+    /* CV 이미지 */
+    .cv-image {
+        width: 100%;
+    }
+
+    .cv-image img {
+        display: block;
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .statement {
+        margin-bottom: 150px;
+    }
+}
