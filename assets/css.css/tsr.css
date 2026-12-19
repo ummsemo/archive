@@ -391,10 +391,17 @@ html, body {
     }
 
     /* 기존 좌우 화살표 숨김 */
-    .book-arrow {
-        display: none !important;
-        visibility: hidden !important;
-    }
+    /* 모바일에서 기존 좌우 이동 화살표만 숨김 */
+.right-arrow,
+.front-left-arrow,
+.start-arrow,
+.end-arrow,
+.back-start-arrow,
+.left-arrow,
+.back-right-arrow {
+    display: none !important;
+    visibility: hidden !important;
+}
 
     /* 마지막 엔딩 화살표 중앙 정렬 */
     .ending-wrap .ending-dot {
