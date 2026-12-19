@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -68,11 +67,11 @@
 
 /* 문 이름 */
 .door p {
-    margin-top: 0px;
+    margin-top: 0;
     font-size: 12px;
 }
 
-/* 문 개별 위치 */
+/* PC 문 위치 */
 .door-painting {
     top: 160px;
     left: 260px;
@@ -96,8 +95,8 @@
 /* 모바일 */
 @media screen and (max-width: 704px) {
 
-    /* 전체 영역 */
     .artworks {
+        position: relative;
         width: 100vw;
         height: 100vw;
         margin: 40px auto 0;
@@ -105,6 +104,7 @@
 
     /* 배경 */
     .background {
+        position: absolute;
         left: 16.333%;
         top: 0;
         margin: 0;
@@ -115,15 +115,15 @@
         height: auto;
     }
 
-    /* 문 이미지 */
+    /* 문 공통 크기 */
     .door img {
-        width: 15vw;
+        width: 12vw;
         height: auto;
     }
 
     /* 문 이름 */
     .door p {
-        margin-top: -2.2vw;
+        margin-top: 1.4vw;
         font-size: clamp(10px, 2.5vw, 12px);
     }
 

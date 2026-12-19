@@ -127,6 +127,21 @@ function alignBackStartArrow() {
     backStartArrow.style.transform = "translate(-50%, -50%)";
 }
 
+// 엔딩 화살표를 첫 구간 화살표와 같은 X좌표에 정렬
+function alignEndingDot() {
+    if (savedArrowX === null) return;
+
+    const endingRect = endingWrap.getBoundingClientRect();
+    const viewRect = bookView.getBoundingClientRect();
+
+    const endingLocalX =
+        savedArrowX - (endingRect.left - viewRect.left);
+
+    endingDot.style.left = `${endingLocalX}px`;
+    endingDot.style.right = "auto";
+    endingDot.style.transform = "translateX(-50%)";
+}
+
 // 모든 화살표 숨기기
 function hideAllArrows() {
     document.querySelectorAll(".book-arrow").forEach(arrow => {
@@ -159,10 +174,14 @@ function updateDownArrow() {
 function updateEndingDot() {
     const atEnd = backSection.scrollLeft <= 2;
 
-    endingDot.classList.toggle(
-        "visible",
-        currentSection === backSection && atEnd
-    );
+    const visible =
+        currentSection === backSection && atEnd;
+
+    endingDot.classList.toggle("visible", visible);
+
+    if (visible) {
+        alignEndingDot();
+    }
 }
 
 // 화살표 표시
@@ -250,6 +269,10 @@ window.addEventListener("resize", () => {
     }
 
     updateArrowVisibility();
+
+    if (currentSection === backSection) {
+        alignEndingDot();
+    }
 });
 
 // 모바일 가로 스크롤
@@ -320,7 +343,6 @@ rightArrow.addEventListener("click", () => {
 frontLeftArrow.addEventListener("click", () => {
     const currentPosition = frontSection.scrollLeft;
 
-    // 표지 영역으로 돌아가는 경우
     if (currentPosition <= window.innerWidth) {
         frontSection.scrollTo({
             left: 0,
@@ -350,7 +372,11 @@ startArrow.addEventListener("click", () => {
 // 중간 → 뒷부분
 endArrow.addEventListener("click", () => {
     moveToSection(backSection);
-    requestAnimationFrame(setBackStart);
+
+    requestAnimationFrame(() => {
+        setBackStart();
+        updateEndingDot();
+    });
 });
 
 // 뒷부분 → 중간
@@ -393,15 +419,15 @@ endingDot.addEventListener("click", () => {
 // 최초 표시
 updateArrowVisibility();
 
+// 책 설명 움직임
 const bookDescription = document.querySelector(".book-description");
 
 frontSection.addEventListener("scroll", () => {
     const distance = frontSection.scrollLeft;
 
-    bookDescription.style.transform = `translateX(-${distance * 0.4}px)`;
+    bookDescription.style.transform =
+        `translateX(-${distance * 0.4}px)`;
 });
-
-
 
 /* =====================================
    모바일 전용 터치 스크롤
@@ -421,7 +447,6 @@ bookView.addEventListener("touchstart", function(e) {
 
 }, { passive: true, capture: true });
 
-
 bookView.addEventListener("touchend", function(e) {
     if (!mobileTouchQuery.matches) return;
     if (!e.changedTouches.length) return;
@@ -432,19 +457,15 @@ bookView.addEventListener("touchend", function(e) {
     const moveX = endX - swipeStartX;
     const moveY = endY - swipeStartY;
 
-    // 충분히 움직이지 않았다면 무시
     if (Math.abs(moveY) < 50) return;
 
-    // 가로 스와이프는 기존 가로 스크롤 사용
     if (Math.abs(moveX) > Math.abs(moveY)) return;
-
 
     // 위로 스와이프
     if (moveY < 0) {
 
         // 앞부분 → 중간 페이지
         if (currentSection === frontSection) {
-
             const maxScroll =
                 frontSection.scrollWidth - frontSection.clientWidth;
 
@@ -458,15 +479,14 @@ bookView.addEventListener("touchend", function(e) {
 
         // 중간 페이지 → 뒷부분
         else if (currentSection === middleSection) {
-
             moveToSection(backSection);
 
             requestAnimationFrame(() => {
                 setBackStart();
+                updateEndingDot();
             });
         }
     }
-
 
     // 아래로 스와이프
     else if (moveY > 0) {
