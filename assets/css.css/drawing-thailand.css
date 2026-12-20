@@ -173,8 +173,8 @@ vw: 화면 가로 크기 기준
 vh: 화면 세로 크기 기준*/
 /* 확대 이미지 */
 #lightbox-img {
-    max-width: 60vw;
-    max-height: 70vh;
+    max-width: 80vw;
+    max-height: 90vh;
 
     width: auto;
     height: auto;
