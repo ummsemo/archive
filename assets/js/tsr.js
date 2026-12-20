@@ -1,3 +1,4 @@
+
 const front = document.getElementById("front-pages");
 const middle = document.getElementById("middle-pages");
 const back = document.getElementById("back-pages");
@@ -9,8 +10,6 @@ const middleSection = document.querySelector(".book-section.vertical");
 const backSection = document.querySelector(".book-section.horizontal.reverse");
 
 const bookView = document.getElementById("book-view");
-
-const mobileQuery = window.matchMedia("(max-width: 704px)");
 
 // 화살표
 const rightArrow = document.querySelector(".right-arrow");
@@ -140,7 +139,7 @@ function alignBackStartArrow() {
 
     if (!leftRect.width) return;
 
-    const gap = mobileQuery.matches ? 6 : 8;
+    const gap = 8;
 
     const x =
         leftRect.left -
@@ -162,15 +161,6 @@ function alignBackStartArrow() {
 
 // 엔딩 버튼 정렬
 function alignEndingDot() {
-    // 모바일에서는 마지막 이미지 중앙 유지
-    if (mobileQuery.matches) {
-        endingDot.style.removeProperty("left");
-        endingDot.style.removeProperty("right");
-        endingDot.style.removeProperty("transform");
-        return;
-    }
-
-    // PC에서는 기존 버튼 정렬 방식 유지
     if (savedArrowRatio === null) return;
 
     const endingRect = endingWrap.getBoundingClientRect();
@@ -322,20 +312,15 @@ window.addEventListener("resize", () => {
     updateArrowVisibility();
 });
 
-// 모바일 가로 스크롤
+// PC와 모바일 모두 화살표 버튼으로 가로 이동
 function updateScrollMode() {
-    frontSection.style.overflowX =
-        mobileQuery.matches ? "auto" : "hidden";
-
-    backSection.style.overflowX =
-        mobileQuery.matches ? "auto" : "hidden";
+    frontSection.style.overflowX = "hidden";
+    backSection.style.overflowX = "hidden";
 
     updateArrowVisibility();
 }
 
 updateScrollMode();
-
-mobileQuery.addEventListener("change", updateScrollMode);
 
 // 키보드 방향키
 document.addEventListener("keydown", e => {
@@ -485,77 +470,3 @@ frontSection.addEventListener("scroll", () => {
     bookDescription.style.transform =
         `translateX(-${distance * 0.4}px)`;
 });
-
-/* =====================================
-   모바일 전용 터치 스크롤
-===================================== */
-
-let swipeStartX = 0;
-let swipeStartY = 0;
-
-bookView.addEventListener("touchstart", function(e) {
-    if (!mobileQuery.matches) return;
-
-    swipeStartX = e.touches[0].clientX;
-    swipeStartY = e.touches[0].clientY;
-
-}, { passive: true, capture: true });
-
-bookView.addEventListener("touchend", function(e) {
-    if (!mobileQuery.matches) return;
-    if (!e.changedTouches.length) return;
-
-    const endX = e.changedTouches[0].clientX;
-    const endY = e.changedTouches[0].clientY;
-
-    const moveX = endX - swipeStartX;
-    const moveY = endY - swipeStartY;
-
-    if (Math.abs(moveY) < 50) return;
-
-    if (Math.abs(moveX) > Math.abs(moveY)) return;
-
-    // 위로 스와이프
-    if (moveY < 0) {
-
-        // 앞부분 → 중간
-        if (currentSection === frontSection) {
-            const maxScroll =
-                frontSection.scrollWidth -
-                frontSection.clientWidth;
-
-            const isLast =
-                frontSection.scrollLeft >= maxScroll - 80;
-
-            if (isLast) {
-                moveToSection(middleSection);
-            }
-        }
-
-        // 중간 → 뒷부분
-        else if (currentSection === middleSection) {
-            moveToSection(backSection);
-
-            requestAnimationFrame(() => {
-                setBackStart();
-                alignBackStartArrow();
-                updateEndingDot();
-            });
-        }
-    }
-
-    // 아래로 스와이프
-    else if (moveY > 0) {
-
-        // 중간 → 앞부분
-        if (currentSection === middleSection) {
-            moveToSection(frontSection);
-        }
-
-        // 뒷부분 → 중간
-        else if (currentSection === backSection) {
-            moveToSection(middleSection);
-        }
-    }
-
-}, { passive: true, capture: true });
