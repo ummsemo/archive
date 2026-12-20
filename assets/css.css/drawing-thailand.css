@@ -103,15 +103,14 @@ body {
 }
 
 .years a.active {
-    color: #8E83A9;
-    
+color: #787878;
 }
 
 .date p {font-size: 12px;
 margin-top: 30px;
 margin-bottom: 40px;
 margin-left: 10px;
-color: #8E83A9;
+color: #787878;
 }
 
 

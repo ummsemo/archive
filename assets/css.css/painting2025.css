@@ -106,7 +106,8 @@ body {
 }
 
 .years a.active {
-    color: #8E83A9;
+    color: #787878
+;
 }
 
 /* 작품 갤러리 */
@@ -200,7 +201,7 @@ body {
     left: 50%;
     transform: translateX(-50%);
     font-size: 11px;
-    color: #aaaaaa;
+    color: #787878;
     line-height: 1.4;
     text-align: center;
     white-space: nowrap;
