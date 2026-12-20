@@ -1,39 +1,25 @@
-		
-		*{
- margin : 0;
- padding: 0;
- box-sizing: border-box;
- font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-/*메인메뉴*/
-.mainmenu {
-	display: flex;
-	justify-content: space-between;
-	width: 100%;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-.mainmenu a{
-	font-size: 14px;
-	color: black;
-	text-decoration: none;
-	margin-top: 15px;
-	margin-left: 20px;
+/* 메인 메뉴 */
+.mainmenu {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.mainmenu a {
+    font-size: 14px;
+    color: black;
+    text-decoration: none;
+    margin-top: 15px;
+    margin-left: 20px;
     margin-right: 20px;
 }
-
-/*.cvtopainting {position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 5px;
-
-}
-
-.cvtopainting img {width: 60px;
-    height: auto;}
-.cvtopainting span {position: absolute;
-					font-size: 15px;
-					color: black;}*/
 
 .cvtopainting {
     display: flex;
@@ -50,7 +36,7 @@
 }
 
 .cvtopainting span {
-    font-size: 13px;
+    font-size: 12.5px;
     color: black;
     margin-top: -10px;
 }
@@ -60,42 +46,76 @@
     filter: drop-shadow(3px 4px 4px rgba(0, 0, 0, 0.2));
 }
 
-.jiwooum {text-decoration: underline;}
+.jiwooum {
+    text-decoration: underline;
+}
 
-
+/* CV 전체 영역 */
 .cv-layout {
-	display: flex;
+    position: relative;
+    display: flex;
     align-items: flex-start;
     gap: 80px;
-    margin-top: 200px;
+    margin-top: 180px;
     margin-left: 40px;
     margin-right: 40px;
 }
-.cv-text {width: 500px;
-color: grey;}
-		h4 {
+
+.cv-text {
+    width: 250px;
+    font-size: 13px;
+    color: grey;
+}
+
+h4 {
     font-weight: normal;
     margin-bottom: 15px;
 }
-.cv-image img {width: 400px;
-			height: auto;
-			margin-top: 150px;
-		}
 
+.cv-image img {
+    width: 400px;
+    height: auto;
+    margin-top: 0;
+}
 
-.cv {margin-bottom: 30px;}
-	
-.education {margin-bottom: 30px;}
-	
-.contact {margin-bottom: 80px;}
-	
-.statement {margin-bottom: 300px;}
-		p {line-height: 1.9;}
+.cv {
+    margin-bottom: 50px;
+}
 
+.education {
+    margin-bottom: 30px;
+}
 
+.statement {
+    margin-bottom: 150px;
+    margin-top: 80px;
+}
+
+/* Contact 오른쪽 배치 */
+.contact {
+    position: absolute;
+    top: 0;
+    left: 550px;
+    right: auto;
+    text-align: left;
+    margin-bottom: 80px;
+}
+.contact a {
+    color: grey;
+    text-decoration: underline;
+}
+
+.contact a:hover {
+    color: black;
+}
+
+p {
+    line-height: 1.9;
+}
+
+/* 모바일 */
 @media screen and (max-width: 704px) {
 
-    /* CV 전체 영역 */
     .cv-layout {
         display: flex;
         flex-direction: column;
@@ -105,14 +125,12 @@ color: grey;}
         margin: 100px 20px 0;
     }
 
-    /* CV 텍스트 */
     .cv-text {
-        width: 100%;
+        width: 250px;
         color: grey;
-        font-size: 14px;
+        font-size: 10px;
     }
 
-    /* CV 이미지 */
     .cv-image {
         width: 100%;
     }
@@ -128,5 +146,62 @@ color: grey;}
     .statement {
         margin-bottom: 150px;
     }
+
+    .contact {
+        position: static;
+    }
 }
 
+/* 하단 푸터 */
+.site-footer {
+    width: 100%;
+    padding: 50px 20px 25px;
+    margin-top: 170px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* 하단 카테고리 */
+.footer-categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-categories a {
+    color: #aaaaaa;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-categories a:hover {
+    color: #222;
+}
+
+/* 카피라이트 */
+.copyright {
+    color: #aaaaaa;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* 모바일 */
+@media screen and (max-width: 704px) {
+    .site-footer {
+        padding: 40px 15px 20px;
+        margin-top: 70px;
+        gap: 15px;
+    }
+
+    .footer-categories {
+        gap: 16px;
+    }
+
+    .footer-categories a {
+        font-size: 11px;
+    }

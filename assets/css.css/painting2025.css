@@ -1,18 +1,29 @@
-       *{
- margin : 0;
- padding: 0;
- box-sizing: border-box;
- font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/*메인메뉴*/
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+}
+
+/* 메인 메뉴 */
 .mainmenu {
     display: flex;
     justify-content: space-between;
     width: 100%;
 }
 
-.mainmenu a{
+.mainmenu a {
     font-size: 14px;
     color: black;
     text-decoration: none;
@@ -21,36 +32,32 @@
     margin-right: 20px;
 }
 
-body {
-    margin: 0;
-}
-
-
-/*카테고리*/
+/* 카테고리 */
 .page-layout {
     display: flex;
-    flex-direction: column; /* 추가 */
+    flex-direction: column;
     align-items: stretch;
-    gap: 0px;
+    gap: 0;
     padding: 30px 10px;
     width: 100%;
     margin-top: -16px;
-
 }
 
 .artworks {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0px;
-    margin-left: 0px;
+    gap: 0;
+    margin-left: 0;
 }
+
 .category-row {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: -10px;
+    gap: 0;
     width: max-content;
+    max-width: 100%;
 }
 
 .category-row > div {
@@ -60,39 +67,34 @@ body {
     align-items: center;
     text-align: center;
     width: 60px;
-    gap: -10px;
     margin-bottom: 14px;
 }
+
 /* 아이콘 링크 중앙 정렬 */
 .category-row > div a {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-
 }
 
-/*카테고리 문 아이콘*/
+/* 카테고리 문 아이콘 */
 .category-icon {
     width: 30px;
     height: auto;
     display: block;
     margin: 0 auto 5px;
-
 }
 
-
-
-.artworks a{
+.artworks a {
     font-size: 13px;
     color: black;
-    text-decoration: none;   
+    text-decoration: none;
 }
 
 .painting p {
     text-decoration: underline;
 }
-
 
 /* 연도 및 지역 메뉴 */
 .years {
@@ -100,29 +102,37 @@ body {
     flex-direction: row;
     gap: 12px;
     margin-left: 14px;
-    margin-top: 0px;
+    margin-top: 0;
 }
 
 .years a.active {
     color: #8E83A9;
 }
 
-
 /* 작품 갤러리 */
 .painting-gallery {
-    width: 60%;
+    width: calc(60% - 40px);
+    max-width: calc(100% - 40px);
     min-width: 0;
-    margin: 60px 0 0;
-  margin-top: 50px;
-
+    margin-top: 70px;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 150px;
     display: flex;
     flex-direction: column;
     gap: 100px;
 }
 
+.painting-gallery > div {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
 .painting-gallery img {
     display: block;
     max-width: 100%;
+    height: auto;
 }
 
 /* 개별 작품 크기 */
@@ -138,9 +148,16 @@ body {
     height: auto;
     margin: 0 auto;
 }
+
 /* 회화 이미지 클릭 */
 .painting-img {
     cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* 일반 갤러리 캡션 숨김 */
+.painting-caption {
+    display: none;
 }
 
 /* 확대 화면 */
@@ -152,11 +169,19 @@ body {
     left: 0;
     width: 100%;
     height: 100vh;
-
     background: rgba(255, 255, 255, 0.88);
-
     justify-content: center;
     align-items: center;
+}
+
+/* 확대 이미지와 캡션 */
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 90vw;
+    max-height: 90vh;
 }
 
 /* 확대 이미지 */
@@ -168,19 +193,32 @@ body {
     object-fit: contain;
 }
 
+/* 확대 화면 캡션 */
+#lightbox-caption {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #aaaaaa;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+}
+
 /* 좌우 버튼 */
 #prev-btn,
 #next-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-
     background: none;
     border: none;
-    color: #777; /* 쥐색 */
+    color: #777;
     font-size: 20px;
-     font-family: "Helvetica Neue", sans-serif;
+    font-family: "Helvetica Neue", sans-serif;
     padding: 15px;
+    cursor: pointer;
 }
 
 #prev-btn {
@@ -196,16 +234,16 @@ body {
     position: absolute;
     top: 10px;
     right: 20px;
-
     background: none;
     border: none;
-    color: #777; /* 쥐색 */
+    color: #777;
     font-size: 25px;
     font-weight: 100;
-     font-family: "Helvetica Neue", sans-serif;
+    font-family: "Helvetica Neue", sans-serif;
     cursor: pointer;
 }
 
+/* 버튼 마우스 오버 */
 #prev-btn:hover,
 #next-btn:hover,
 #close-btn:hover {
@@ -215,14 +253,80 @@ body {
 /* 작은 브라우저 창 */
 @media screen and (max-width: 1000px) {
     .painting-gallery {
-        width: 100%;
+        width: calc(100% - 40px);
+        max-width: calc(100% - 40px);
+        margin-left: 20px;
+        margin-right: 20px;
     }
 }
-
 
 /* 모바일 */
 @media screen and (max-width: 704px) {
     .painting-gallery {
-        width: 100%;
+        width: calc(100% - 40px);
+        max-width: calc(100% - 40px);
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    #lightbox-caption {
+        bottom: 25px;
+        font-size: 10px;
+        max-width: 90vw;
+        white-space: normal;
     }
 }
+
+/* 하단 푸터 */
+.site-footer {
+    width: 100%;
+    padding: 50px 20px 25px;
+    margin-top: 170px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* 하단 카테고리 */
+.footer-categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-categories a {
+    color: #aaaaaa;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-categories a:hover {
+    color: #222;
+}
+
+/* 카피라이트 */
+.copyright {
+    color: #aaaaaa;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* 모바일 */
+@media screen and (max-width: 704px) {
+    .site-footer {
+        padding: 40px 15px 20px;
+        margin-top: 70px;
+        gap: 15px;
+    }
+
+    .footer-categories {
+        gap: 16px;
+    }
+
+    .footer-categories a {
+        font-size: 11px;
+    }

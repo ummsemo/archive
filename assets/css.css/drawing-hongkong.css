@@ -249,3 +249,57 @@ vh: 화면 세로 크기 기준*/
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
 }
+
+/* 하단 푸터 */
+.site-footer {
+    width: 100%;
+    padding: 50px 20px 25px;
+    margin-top: 170px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* 하단 카테고리 */
+.footer-categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-categories a {
+    color: #aaaaaa;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-categories a:hover {
+    color: #222;
+}
+
+/* 카피라이트 */
+.copyright {
+    color: #aaaaaa;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* 모바일 */
+@media screen and (max-width: 704px) {
+    .site-footer {
+        padding: 40px 15px 20px;
+        margin-top: 70px;
+        gap: 15px;
+    }
+
+    .footer-categories {
+        gap: 16px;
+    }
+
+    .footer-categories a {
+        font-size: 11px;
+    }

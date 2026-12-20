@@ -1,9 +1,11 @@
+
 const images = Array.from(
     document.querySelectorAll(".painting-img")
 );
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
 
 let currentIndex = 0;
 
@@ -13,7 +15,18 @@ function showImage(index) {
 
     currentIndex = (index + images.length) % images.length;
 
-    lightboxImg.src = images[currentIndex].src;
+    const currentImage = images[currentIndex];
+
+    lightboxImg.src = currentImage.src;
+
+    // 해당 이미지 아래 캡션 가져오기
+    const caption = currentImage.parentElement.querySelector(
+        ".painting-caption"
+    );
+
+    lightboxCaption.textContent = caption
+        ? caption.textContent
+        : "";
 
     lightbox.style.display = "flex";
 

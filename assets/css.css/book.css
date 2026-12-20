@@ -1,18 +1,19 @@
-      *{
- margin : 0;
- padding: 0;
- box-sizing: border-box;
- font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/*메인메뉴*/
+/* 메인 메뉴 */
 .mainmenu {
     display: flex;
     justify-content: space-between;
     width: 100%;
 }
 
-.mainmenu a{
+.mainmenu a {
     font-size: 14px;
     color: black;
     text-decoration: none;
@@ -25,26 +26,25 @@ body {
     margin: 0;
 }
 
-
-/*카테고리*/
+/* 카테고리 */
 .page-layout {
     display: flex;
-    flex-direction: column; /* 추가 */
+    flex-direction: column;
     align-items: stretch;
-    gap: 0px;
+    gap: 0;
     padding: 30px 10px;
     width: 100%;
     margin-top: -16px;
-
 }
 
 .artworks {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0px;
-    margin-left: 0px;
+    gap: 0;
+    margin-left: 0;
 }
+
 .category-row {
     display: flex;
     flex-direction: row;
@@ -63,42 +63,39 @@ body {
     gap: -10px;
     margin-bottom: 14px;
 }
+
 /* 아이콘 링크 중앙 정렬 */
 .category-row > div a {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-
 }
 
-/*카테고리 문 아이콘*/
+/* 카테고리 문 아이콘 */
 .category-icon {
     width: 30px;
     height: auto;
     display: block;
     margin: 0 auto 5px;
-
 }
 
-
-
-.artworks a{
+.artworks a {
     font-size: 13px;
     color: black;
-    text-decoration: none;   
+    text-decoration: none;
 }
 
 .book p {
     text-decoration: underline;
 }
 
+/* 책 갤러리 */
 .book-gallery {
     column-count: 2;
     column-gap: 50px;
     margin-top: 50px;
     margin-left: 20px;
-
     flex: 1;
     min-width: 0;
     padding-right: 50px;
@@ -113,32 +110,114 @@ body {
     width: 200px;
     height: auto;
     display: block;
-    box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.18);
+    box-shadow: 2px 3px 8px rgba(190, 165, 65, 0.20);
+    transition: box-shadow 0.2s ease;
+}
+
+/* 클릭 및 호버 효과 */
+.book-item a:active img,
+.book-item a:hover img {
+    box-shadow: 3px 4px 13px rgba(190, 165, 65, 0.38);
 }
 
 .title {
     font-size: 12px;
     margin-top: 20px;
-    margin-left: 5px;
+    margin-left: 0px;
     color: black;
     text-align: left;
 }
+
 .book-item a {
     text-decoration: none;
     color: black;
 }
 
-@media screen and (max-width: 704px) {.book-gallery {
+/* 모바일 */
+@media screen and (max-width: 704px) {
+
+    .book-gallery {
         width: 100%;
-        grid-template-columns: repeat(2, 1fr);
+        column-count: 2;
+        column-gap: 30px;
+        padding-right: 20px;
+    }
+
+    .book-item {
+        width: 100%;
+        aspect-ratio: auto;
+    }
+
+    .book-gallery .book-item img {
+        width: 120px;
+        max-width: 120px;
+        height: auto;
     }
 
     .book-item:nth-child(n) {
         grid-column: span 1;
-        aspect-ratio: 3 / 4;
     }
 
     .painting-menu {
         padding: 25px 4%;
     }
 }
+
+/* 문 아이콘 그림자 효과 */
+.category-icon {
+    transition: filter 0.2s ease;
+}
+
+/* 하단 푸터 */
+.site-footer {
+    width: 100%;
+    padding: 50px 20px 25px;
+    margin-top: 170px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* 하단 카테고리 */
+.footer-categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-categories a {
+    color: #aaaaaa;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-categories a:hover {
+    color: #222;
+}
+
+/* 카피라이트 */
+.copyright {
+    color: #aaaaaa;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* 모바일 */
+@media screen and (max-width: 704px) {
+    .site-footer {
+        padding: 40px 15px 20px;
+        margin-top: 70px;
+        gap: 15px;
+    }
+
+    .footer-categories {
+        gap: 16px;
+    }
+
+    .footer-categories a {
+        font-size: 11px;
+    }

@@ -91,6 +91,25 @@ frontSection.classList.add("active");
 // 첫 구간 버튼의 상대적 위치 저장
 let savedArrowRatio = null;
 
+// A → B 버튼 위치
+function positionDownArrow() {
+    const wrapRect = lastPageWrap.getBoundingClientRect();
+    const horizontalArrowRect = rightArrow.getBoundingClientRect();
+
+    if (!wrapRect.width || !horizontalArrowRect.height) return;
+
+    const centerY =
+        horizontalArrowRect.top +
+        horizontalArrowRect.height / 2;
+
+    const top = centerY - wrapRect.top;
+
+    downArrow.style.top = `${top}px`;
+    downArrow.style.bottom = "auto";
+    downArrow.style.left = "50%";
+    downArrow.style.transform = "translate(-50%, -50%)";
+}
+
 // 첫 구간 버튼 위치 저장
 function saveDownArrowPosition() {
     const arrowRect = downArrow.getBoundingClientRect();
@@ -98,9 +117,7 @@ function saveDownArrowPosition() {
 
     if (!arrowRect.width || !viewRect.width) return;
 
-    const centerX =
-        arrowRect.left + arrowRect.width / 2;
-
+    const centerX = arrowRect.left + arrowRect.width / 2;
     const relativeX = centerX - viewRect.left;
 
     if (
@@ -116,7 +133,6 @@ function alignVerticalArrows() {
     if (savedArrowRatio === null) return;
 
     const viewRect = bookView.getBoundingClientRect();
-
     const x = savedArrowRatio * viewRect.width;
 
     [startArrow, endArrow].forEach(arrow => {
@@ -129,64 +145,84 @@ function alignVerticalArrows() {
     });
 }
 
-// 마지막 구간 복귀 버튼 정렬
+// C 구역 첫 페이지(54번) 가져오기
+function getFirstBackPage() {
+    return back.querySelector('img[alt="Page 54"]');
+}
+
+// C → B 버튼 정렬
+// 54번 페이지 중앙에 배치하고 C 구역 좌우 버튼과 같은 높이로 맞춤
 function alignBackStartArrow() {
     if (currentSection !== backSection) return;
 
-    const leftRect = leftArrow.getBoundingClientRect();
+    const firstPage = getFirstBackPage();
+
+    if (!firstPage) return;
+
+    const pageRect = firstPage.getBoundingClientRect();
+    const horizontalArrowRect = backRightArrow.getBoundingClientRect();
 
     const parentRect = (
         backStartArrow.offsetParent || bookView
     ).getBoundingClientRect();
 
-    if (!leftRect.width) return;
+    if (!pageRect.width || !horizontalArrowRect.height) return;
 
-    const gap = mobileQuery.matches ? 6 : 8;
+    const centerX =
+        pageRect.left +
+        pageRect.width / 2;
 
-    const x =
-        leftRect.left -
-        parentRect.left -
-        gap -
-        backStartArrow.offsetWidth / 2;
+    const centerY =
+        horizontalArrowRect.top +
+        horizontalArrowRect.height / 2;
 
-    const y =
-        leftRect.top +
-        leftRect.height / 2 -
-        parentRect.top;
+    backStartArrow.style.left =
+        `${centerX - parentRect.left}px`;
 
-    backStartArrow.style.left = `${x}px`;
-    backStartArrow.style.top = `${y}px`;
+    backStartArrow.style.top =
+        `${centerY - parentRect.top}px`;
+
     backStartArrow.style.bottom = "auto";
     backStartArrow.style.transform =
         "translate(-50%, -50%)";
 }
 
-// 엔딩 버튼 정렬
-function alignEndingDot() {
-    // 모바일에서는 마지막 이미지 중앙 유지
-    if (mobileQuery.matches) {
-        endingDot.style.removeProperty("left");
-        endingDot.style.removeProperty("right");
-        endingDot.style.removeProperty("transform");
-        return;
+// C → B 버튼은 C 시작 위치에서만 표시
+function updateBackStartArrow() {
+    const maxScroll =
+        backSection.scrollWidth -
+        backSection.clientWidth;
+
+    const atStart =
+        backSection.scrollLeft >= maxScroll - 2;
+
+    const visible =
+        currentSection === backSection && atStart;
+
+    backStartArrow.classList.toggle("visible", visible);
+
+    if (visible) {
+        alignBackStartArrow();
     }
+}
 
-    // PC에서는 기존 버튼 정렬 방식 유지
-    if (savedArrowRatio === null) return;
-
+// C → 표지 버튼 정렬
+// 89번 페이지 중앙에 배치하고 C 구역 좌우 버튼과 같은 높이로 맞춤
+function alignEndingDot() {
+    const horizontalArrowRect = backRightArrow.getBoundingClientRect();
     const endingRect = endingWrap.getBoundingClientRect();
-    const viewRect = bookView.getBoundingClientRect();
 
-    const savedArrowX =
-        savedArrowRatio * viewRect.width;
+    if (!horizontalArrowRect.height || !endingRect.width) return;
 
-    const endingLocalX =
-        savedArrowX -
-        (endingRect.left - viewRect.left);
+    const centerY =
+        horizontalArrowRect.top +
+        horizontalArrowRect.height / 2;
 
-    endingDot.style.left = `${endingLocalX}px`;
+    endingDot.style.left = `${endingRect.width / 2}px`;
     endingDot.style.right = "auto";
-    endingDot.style.transform = "translateX(-50%)";
+    endingDot.style.top = `${centerY - endingRect.top}px`;
+    endingDot.style.bottom = "auto";
+    endingDot.style.transform = "translate(-50%, -50%)";
 }
 
 // 모든 화살표 숨기기
@@ -198,6 +234,8 @@ function hideAllArrows() {
 
 // 첫 구간 마지막 페이지 버튼
 function updateDownArrow() {
+    positionDownArrow();
+
     const pageRect = lastPageWrap.getBoundingClientRect();
     const sectionRect = frontSection.getBoundingClientRect();
 
@@ -250,12 +288,11 @@ function updateArrowVisibility() {
     }
 
     if (currentSection === backSection) {
-        backStartArrow.classList.add("visible");
         leftArrow.classList.add("visible");
         backRightArrow.classList.add("visible");
 
         requestAnimationFrame(() => {
-            alignBackStartArrow();
+            updateBackStartArrow();
             updateEndingDot();
         });
     }
@@ -296,6 +333,7 @@ frontSection.addEventListener("scroll", () => {
 // 뒷부분 스크롤
 backSection.addEventListener("scroll", () => {
     if (currentSection === backSection) {
+        updateBackStartArrow();
         updateEndingDot();
     }
 });
@@ -305,19 +343,33 @@ function setBackStart() {
     backSection.scrollLeft =
         backSection.scrollWidth -
         backSection.clientWidth;
+
+    requestAnimationFrame(() => {
+        updateBackStartArrow();
+        alignBackStartArrow();
+        updateEndingDot();
+    });
 }
 
 // 로딩
 window.addEventListener("load", () => {
     requestAnimationFrame(() => {
+        positionDownArrow();
         updateArrowVisibility();
     });
 });
 
 // 화면 크기 변경
 window.addEventListener("resize", () => {
+    positionDownArrow();
+
     if (currentSection === frontSection) {
         updateDownArrow();
+    }
+
+    if (currentSection === backSection) {
+        alignBackStartArrow();
+        alignEndingDot();
     }
 
     updateArrowVisibility();
@@ -331,6 +383,7 @@ function updateScrollMode() {
     backSection.style.overflowX =
         mobileQuery.matches ? "auto" : "hidden";
 
+    positionDownArrow();
     updateArrowVisibility();
 }
 
@@ -431,8 +484,6 @@ endArrow.addEventListener("click", () => {
 
     requestAnimationFrame(() => {
         setBackStart();
-        alignBackStartArrow();
-        updateEndingDot();
     });
 });
 
@@ -468,10 +519,15 @@ endingDot.addEventListener("click", () => {
 });
 
 // 이미지 로딩 후 버튼 위치 확인
-lastPage.addEventListener("load", updateDownArrow);
+lastPage.addEventListener("load", () => {
+    positionDownArrow();
+    updateDownArrow();
+});
+
 endingPage.addEventListener("load", updateEndingDot);
 
 // 최초 표시
+positionDownArrow();
 updateArrowVisibility();
 
 // 책 설명 움직임
@@ -513,7 +569,6 @@ bookView.addEventListener("touchend", function(e) {
     const moveY = endY - swipeStartY;
 
     if (Math.abs(moveY) < 50) return;
-
     if (Math.abs(moveX) > Math.abs(moveY)) return;
 
     // 위로 스와이프
@@ -539,8 +594,6 @@ bookView.addEventListener("touchend", function(e) {
 
             requestAnimationFrame(() => {
                 setBackStart();
-                alignBackStartArrow();
-                updateEndingDot();
             });
         }
     }

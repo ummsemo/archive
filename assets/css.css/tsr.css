@@ -51,7 +51,7 @@
 
 /* 책 설명 */
 .book-description {
-    color: #505050;
+    color: #aaaaaa;
     width: 100%;
     padding: 30px 40px 20px;
     text-align: left;
@@ -146,11 +146,11 @@ html, body {
     gap: 0;
 }
 
-/* 가로 페이지 이미지 */
+/* 일반 가로 페이지 이미지 */
 .book-track > img {
     width: 250px;
     height: auto;
-    max-height: 90%;
+    max-height: 82%;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -172,7 +172,7 @@ html, body {
 
 #middle-pages img {
     width: min(30vw, 420px);
-    max-height: 90%;
+    max-height: 78%;
     height: auto;
     object-fit: contain;
     display: block;
@@ -186,11 +186,11 @@ html, body {
     background: none;
     border: none;
     font-family: Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-size: 9px;
     font-weight: 300;
-    color: #969696;
+    color: #aaaaaa;
     cursor: pointer;
-    padding: 5px;
+    padding: 3px;
 }
 
 .book-arrow.visible {
@@ -204,19 +204,19 @@ html, body {
 /* 첫 번째 구간 좌우 */
 .right-arrow,
 .front-left-arrow {
-    top: 85%;
+    top: 87%;
     left: 50%;
 }
 
 .right-arrow {
-    transform: translateX(5px);
+    transform: translateX(18px);
 }
 
 .front-left-arrow {
-    transform: translateX(-25px);
+    transform: translateX(-30px);
 }
 
-/* 52번 페이지 */
+/* 52번 페이지 래퍼 */
 .last-page-wrap {
     position: relative;
     display: flex;
@@ -230,7 +230,7 @@ html, body {
 .last-page-wrap img {
     width: 250px;
     height: auto;
-    max-height: 90%;
+    max-height: 78%;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -241,9 +241,11 @@ html, body {
     display: block;
     visibility: hidden;
     left: 50%;
-    bottom: 12%;
-    transform: translateX(-50%);
+    top: 0;
+    bottom: auto;
+    transform: translate(-50%, -50%);
     z-index: 10000;
+    padding: 4px;
 }
 
 .last-page-wrap .down-arrow.visible {
@@ -256,7 +258,7 @@ html, body {
     position: absolute;
     left: var(--vertical-arrow-x, 50%);
     right: auto;
-    bottom: 12%;
+    bottom: 5%;
 }
 
 .start-arrow {
@@ -272,7 +274,7 @@ html, body {
     position: absolute !important;
     left: 50%;
     right: auto !important;
-    top: 85%;
+    top: 87%;
     bottom: auto;
     transform: translate(-50%, -50%);
 }
@@ -280,16 +282,16 @@ html, body {
 /* 세 번째 구간 좌우 */
 .left-arrow,
 .back-right-arrow {
-    top: 85%;
+    top: 87%;
     left: 50%;
 }
 
 .left-arrow {
-    transform: translateX(-25px);
+    transform: translateX(-30px);
 }
 
 .back-right-arrow {
-    transform: translateX(5px);
+    transform: translateX(18px);
 }
 
 /* 화살표 버튼 포커스 및 클릭 효과 제거 */
@@ -314,7 +316,7 @@ html, body {
 .ending-wrap img {
     width: 250px;
     height: auto;
-    max-height: 90%;
+    max-height: 78%;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -325,7 +327,7 @@ html, body {
     display: block;
     visibility: hidden;
     left: 50%;
-    bottom: 12%;
+    bottom: 5%;
     transform: translateX(-50%);
     z-index: 10000;
 }
@@ -337,6 +339,26 @@ html, body {
 /* 뒷부분 이미지 배열 */
 #back-pages {
     flex-direction: row;
+}
+
+/* PC에서 캡션과 스토리 설명 나란히 배치 */
+@media screen and (min-width: 705px) {
+    .book-description {
+        display: flex;
+        align-items: flex-start;
+        gap: 100px;
+    }
+
+    .title {
+        flex-shrink: 0;
+    }
+
+    .itroduction {
+        margin-top: 0;
+        margin-left: 0;
+        flex-shrink: 0;
+        text-align: left;
+    }
 }
 
 /* 모바일 */
@@ -352,7 +374,7 @@ html, body {
     #book-view {
         height: calc(100svh - 110px);
         margin-top: 80px;
-        margin-bottom: 200px;
+        margin-bottom: 40px;
         overflow: hidden;
     }
 
@@ -366,38 +388,81 @@ html, body {
         max-width: 80vw;
     }
 
-    #middle-pages img {
-        width: min(60vw, 420px);
+    .book-track > img {
+        max-height: 82%;
     }
 
-    /* 첫 번째 구간 마지막 페이지 버튼 */
-    .last-page-wrap .down-arrow {
-    position: absolute;
-    display: block;
-    visibility: hidden;
-    left: 50%;
-    top: auto;
-    bottom: auto;
-    transform: translateX(-50%);
-    z-index: 10000;
-    font-size: 16px;
-    padding: 10px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
+    #middle-pages img {
+        width: min(60vw, 420px);
+        max-height: 78%;
+    }
 
-.last-page-wrap .down-arrow.visible {
-    visibility: visible;
-}
-    /* 마지막 엔딩 버튼 */
+    .last-page-wrap img,
+    .ending-wrap img {
+        max-height: 78%;
+    }
+
+    /* 모바일 버튼 크기 통일 */
+    .book-arrow,
+    .last-page-wrap .down-arrow,
+    .ending-dot {
+        font-size: 9px !important;
+        padding: 3px !important;
+        line-height: 1;
+        font-weight: 300;
+    }
+
+    /* A 구역 좌우 버튼: 그림에서 아래로 이동 */
+    .right-arrow,
+    .front-left-arrow {
+        top: 94%;
+    }
+
+    /* 기존 좌우 간격 유지 */
+    .right-arrow {
+        transform: translateX(18px);
+    }
+
+    .front-left-arrow {
+        transform: translateX(-30px);
+    }
+
+    /* C 구역 좌우 버튼: 그림에서 아래로 이동 */
+    .left-arrow,
+    .back-right-arrow {
+        top: 94%;
+    }
+
+    .left-arrow {
+        transform: translateX(-30px);
+    }
+
+    .back-right-arrow {
+        transform: translateX(18px);
+    }
+
+    /* 중간 구역 아래쪽 버튼 */
+    .start-arrow,
+    .end-arrow {
+        bottom: 2%;
+    }
+
+    /* C 구역 시작 버튼 */
+    .back-start-arrow {
+        top: 96%;
+    }
+
+    /* 엔딩 버튼 */
     .ending-wrap .ending-dot {
         left: 50%;
         right: auto;
-        bottom: 12%;
+        bottom: 2%;
         top: auto;
         transform: translateX(-50%);
         margin: 0;
     }
+
+    .last-page-wrap .down-arrow {
+        padding: 3px !important;
+    }
 }
-
-
