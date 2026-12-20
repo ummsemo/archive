@@ -1,4 +1,3 @@
-
 const front = document.getElementById("front-pages");
 const middle = document.getElementById("middle-pages");
 const back = document.getElementById("back-pages");
@@ -89,27 +88,32 @@ frontSection.classList.add("active");
 // 첫 구간 화살표 위치 저장
 let savedArrowX = null;
 
-// 52번 그림 바로 아래에 버튼 배치
+// 첫 구간 버튼과 이미지 사이 간격
 function positionDownArrow() {
+    if (!window.matchMedia("(max-width: 704px)").matches) {
+        downArrow.style.removeProperty("top");
+        downArrow.style.removeProperty("bottom");
+        return;
+    }
+
     const imageRect = lastPage.getBoundingClientRect();
     const wrapRect = lastPageWrap.getBoundingClientRect();
 
-    if (
-        imageRect.width === 0 ||
-        imageRect.height === 0
-    ) return;
+    if (!imageRect.height) return;
 
-    const gap = 8;
+    downArrow.style.setProperty(
+        "top",
+        `${imageRect.bottom - wrapRect.top + 20}px`,
+        "important"
+    );
 
-    downArrow.style.left = "50%";
-    downArrow.style.top =
-        `${imageRect.bottom - wrapRect.top + gap}px`;
-
-    downArrow.style.bottom = "auto";
-    downArrow.style.transform = "translateX(-50%)";
+    downArrow.style.setProperty(
+        "bottom",
+        "auto",
+        "important"
+    );
 }
 
-// 첫 구간 화살표 위치 저장
 function saveDownArrowPosition() {
     positionDownArrow();
 
@@ -132,25 +136,25 @@ function alignVerticalArrows() {
 
 // 마지막 구간 화살표 위치
 function alignBackStartArrow() {
-    if (savedArrowX !== null) {
-        backStartArrow.style.left = `${savedArrowX}px`;
-    }
-
     const leftRect = leftArrow.getBoundingClientRect();
-    const viewRect = bookView.getBoundingClientRect();
 
-    if (leftRect.width === 0) return;
+    const parentRect = (
+        backStartArrow.offsetParent || bookView
+    ).getBoundingClientRect();
 
-    const leftCenterY = leftRect.top + leftRect.height / 2;
+    if (!leftRect.width) return;
+
+    backStartArrow.style.left =
+        `${leftRect.left - parentRect.left - 8 - backStartArrow.offsetWidth / 2}px`;
 
     backStartArrow.style.top =
-        `${leftCenterY - viewRect.top}px`;
+        `${leftRect.top + leftRect.height / 2 - parentRect.top}px`;
 
     backStartArrow.style.bottom = "auto";
     backStartArrow.style.transform = "translate(-50%, -50%)";
 }
 
-// 엔딩 화살표를 첫 구간 화살표와 같은 X좌표에 정렬
+// 엔딩 화살표 정렬
 function alignEndingDot() {
     if (savedArrowX === null) return;
 
@@ -183,15 +187,14 @@ function updateDownArrow() {
 
     const isActive = currentSection === frontSection;
 
-    if (isActive && visible) {
-        positionDownArrow();
-        saveDownArrowPosition();
-    }
-
     downArrow.classList.toggle(
         "visible",
         isActive && visible
     );
+
+    if (isActive && visible) {
+        saveDownArrowPosition();
+    }
 }
 
 // 엔딩 화살표 표시
@@ -273,15 +276,6 @@ function setBackStart() {
         backSection.scrollWidth - backSection.clientWidth;
 }
 
-// 52번 이미지 로딩 후 버튼 위치 계산
-lastPage.addEventListener("load", () => {
-    positionDownArrow();
-
-    if (currentSection === frontSection) {
-        updateDownArrow();
-    }
-});
-
 // 로딩
 window.addEventListener("load", () => {
     setBackStart();
@@ -312,8 +306,11 @@ window.addEventListener("resize", () => {
 const mobileQuery = window.matchMedia("(max-width: 704px)");
 
 function updateScrollMode() {
-    frontSection.style.overflowX = mobileQuery.matches ? "auto" : "hidden";
-    backSection.style.overflowX = mobileQuery.matches ? "auto" : "hidden";
+    frontSection.style.overflowX =
+        mobileQuery.matches ? "auto" : "hidden";
+
+    backSection.style.overflowX =
+        mobileQuery.matches ? "auto" : "hidden";
 }
 
 updateScrollMode();
@@ -449,6 +446,42 @@ endingDot.addEventListener("click", () => {
     });
 });
 
+// 버튼 공통 크기 및 모바일 여백
+const buttonStyles = document.createElement("style");
+
+buttonStyles.textContent = `
+.book-arrow {
+    font-size: 14px !important;
+    line-height: 1 !important;
+    padding: 8px !important;
+}
+
+@media screen and (max-width: 704px) {
+
+    .book-arrow.visible {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    .last-page-wrap img {
+        max-height: calc(100% - 110px);
+    }
+
+    .last-page-wrap .down-arrow {
+        transform: translateX(-50%) !important;
+    }
+
+    .last-page-wrap .down-arrow:not(.visible),
+    .ending-dot:not(.visible) {
+        visibility: hidden !important;
+    }
+}
+`;
+
+document.head.appendChild(buttonStyles);
+
+lastPage.addEventListener("load", updateDownArrow);
+
 // 최초 표시
 updateArrowVisibility();
 
@@ -464,7 +497,6 @@ frontSection.addEventListener("scroll", () => {
 
 /* =====================================
    모바일 전용 터치 스크롤
-   PC 기능에는 영향 없음
 ===================================== */
 
 const mobileTouchQuery = window.matchMedia("(max-width: 704px)");
